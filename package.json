@@ -11,6 +11,8 @@
     "build": "tsc && vite build",
     "pack": "npm run build && electron-builder --win --x64",
     "pack:mac": "npm run build && electron-builder --mac",
+    "pack:mac:arm64": "npm run build && electron-builder --mac --arm64",
+    "pack:mac:x64": "npm run build && electron-builder --mac --x64",
     "preview": "vite preview",
     "translate:zh-TW": "node scripts/translate-locales.cjs zh-TW",
     "translate:locales": "node scripts/translate-locales.cjs all",
@@ -67,7 +69,13 @@
         {
           "target": "zip",
           "arch": [
-            "universal"
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
           ]
         }
       ],
