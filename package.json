@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "pack": "npm run build && electron-builder --win --x64",
+    "pack:mac": "npm run build && electron-builder --mac",
     "preview": "vite preview",
     "translate:zh-TW": "node scripts/translate-locales.cjs zh-TW",
     "translate:locales": "node scripts/translate-locales.cjs all",
@@ -57,6 +58,20 @@
     },
     "portable": {
       "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "public/logo.png",
+      "category": "public.app-category.developer-tools",
+      "identity": null,
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "${name}-mac-portable-${version}-${arch}.${ext}"
     },
     "extends": null
   },
