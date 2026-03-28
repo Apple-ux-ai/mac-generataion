@@ -1,0 +1,26 @@
+{
+  "appId": "com.kunqiong.ai.generation",
+  "productName": "万能生成器",
+  "directories": {
+    "output": "release_signed_installer"
+  },
+  "win": {
+    "icon": "public/logo.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "万能生成器",
+    "artifactName": "${productName}-Setup-${version}.${ext}"
+  },
+  "extends": null
+}

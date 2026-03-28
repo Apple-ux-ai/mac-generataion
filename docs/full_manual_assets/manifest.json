@@ -1,0 +1,194 @@
+{
+  "project_title": "万能生成器",
+  "manual_subtitle": "（使用说明书）",
+  "manual_title": "万能生成器使用说明书",
+  "base_url": "http://127.0.0.1:5173",
+  "toc": [
+    {
+      "title": "1. 简介",
+      "page": 3,
+      "sub": [
+        { "title": "（1）目的与范围", "page": 3 },
+        { "title": "（2）运行环境", "page": 3 }
+      ]
+    },
+    {
+      "title": "2. 功能说明",
+      "page": 4,
+      "sub": [
+        { "title": "（1）历史记录", "page": 4 },
+        { "title": "（2）密码生成", "page": 5 },
+        { "title": "（3）GUID 生成", "page": 6 },
+        { "title": "（4）UUID 生成", "page": 7 },
+        { "title": "（5）MAC 地址", "page": 8 },
+        { "title": "（6）随机数", "page": 9 },
+        { "title": "（7）条形码", "page": 10 },
+        { "title": "（8）随机姓名", "page": 11 },
+        { "title": "（9）古文名", "page": 12 },
+        { "title": "（10）IP 工具", "page": 13 },
+        { "title": "（11）CSR 证书", "page": 14 },
+        { "title": "（12）树状图", "page": 15 }
+      ]
+    }
+  ],
+  "intro": {
+    "title": "1. 简介",
+    "purpose": "本说明书介绍「万能生成器」各功能模块的用法，每项功能配一张界面截图与简要操作步骤，便于快速查阅。",
+    "env_title": "2. 运行环境",
+    "env_text": "建议：Windows 10/11，8GB 及以上内存；应用为 Electron 桌面程序，安装后直接运行，无需额外浏览器或运行时。",
+    "quick_title": "3. 快速开始",
+    "quick_steps": [
+      "从左侧菜单或首页进入目标功能。",
+      "按界面提示输入参数或选择选项，执行生成/转换。",
+      "在结果区查看、复制或导出结果。"
+    ],
+    "overview_caption": "首页概览",
+    "overview_screenshot": "home-overview.png"
+  },
+  "items": [
+    {
+      "category": "通用",
+      "title": "历史记录",
+      "url": "/#/history",
+      "screenshot": "history.png",
+      "description": "查看以往使用过的生成记录，便于复用或追溯。",
+      "steps": [
+        "点击左侧「历史记录」进入。",
+        "在列表中查看时间、类型与摘要。",
+        "需要时点击某条记录查看详情或再次使用。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "密码生成",
+      "url": "/#/password",
+      "screenshot": "password.png",
+      "description": "按长度与字符集生成随机密码。",
+      "steps": [
+        "选择长度与是否包含大小写、数字、符号。",
+        "点击生成，在结果区得到密码。",
+        "复制到剪贴板或再次生成。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "GUID 生成",
+      "url": "/#/guid",
+      "screenshot": "guid.png",
+      "description": "生成符合规范的 GUID。",
+      "steps": [
+        "进入 GUID 页面，选择格式（如带连字符、大写等）。",
+        "点击生成，得到一个或多个 GUID。",
+        "复制或导出使用。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "UUID 生成",
+      "url": "/#/uuid",
+      "screenshot": "uuid.png",
+      "description": "生成 UUID v4 等格式的唯一标识。",
+      "steps": [
+        "进入 UUID 页面，选择版本与格式。",
+        "点击生成，查看结果。",
+        "复制所需 UUID。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "MAC 地址",
+      "url": "/#/mac",
+      "screenshot": "mac.png",
+      "description": "生成或转换 MAC 地址。",
+      "steps": [
+        "输入或生成 MAC 地址。",
+        "选择分隔符与大小写格式。",
+        "复制或转换结果。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "随机数",
+      "url": "/#/random",
+      "screenshot": "random.png",
+      "description": "在指定范围内生成随机整数或随机抽样。",
+      "steps": [
+        "设置最小值、最大值与数量。",
+        "点击生成得到随机数列表。",
+        "复制或重新生成。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "条形码",
+      "url": "/#/barcode",
+      "screenshot": "barcode.png",
+      "description": "根据内容生成条形码图片。",
+      "steps": [
+        "输入要编码的内容与条码类型。",
+        "生成条形码预览。",
+        "下载或复制条形码图片。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "随机姓名",
+      "url": "/#/names",
+      "screenshot": "names.png",
+      "description": "随机生成中文或英文姓名。",
+      "steps": [
+        "选择语言与数量。",
+        "点击生成，得到姓名列表。",
+        "复制或导出。"
+      ]
+    },
+    {
+      "category": "生成类",
+      "title": "古文名",
+      "url": "/#/ancient-names",
+      "screenshot": "ancient-names.png",
+      "description": "生成具有古文风格的姓名或称谓。",
+      "steps": [
+        "进入古文名页面，选择风格与数量。",
+        "生成并查看结果。",
+        "复制使用。"
+      ]
+    },
+    {
+      "category": "工具类",
+      "title": "IP 工具",
+      "url": "/#/ip",
+      "screenshot": "ip.png",
+      "description": "IP 地址查询、转换或格式化。",
+      "steps": [
+        "输入 IP 或选择本机信息。",
+        "执行查询或转换。",
+        "查看并复制结果。"
+      ]
+    },
+    {
+      "category": "工具类",
+      "title": "CSR 证书",
+      "url": "/#/csr",
+      "screenshot": "csr.png",
+      "description": "生成或解析 CSR（证书签名请求）。",
+      "steps": [
+        "填写域名与可选信息，或粘贴已有 CSR。",
+        "生成 CSR 或解析内容。",
+        "复制/下载 CSR 或私钥（注意私钥安全）。"
+      ]
+    },
+    {
+      "category": "工具类",
+      "title": "树状图",
+      "url": "/#/tree",
+      "screenshot": "tree.png",
+      "description": "将文本层级或路径转换为树状图展示。",
+      "steps": [
+        "输入多行文本或路径（每行一条）。",
+        "选择分隔符或层级规则。",
+        "查看树状图并复制/导出。"
+      ]
+    }
+  ]
+}

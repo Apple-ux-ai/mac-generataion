@@ -1,0 +1,101 @@
+{
+  "name": "generation-tool",
+  "private": true,
+  "version": "1.0.4",
+  "main": "electron/main.cjs",
+  "description": "万能生成器 - 开发者工具箱",
+  "author": "Kunqiong AI",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "pack": "npm run build && electron-builder --win --x64",
+    "preview": "vite preview",
+    "translate:zh-TW": "node scripts/translate-locales.cjs zh-TW",
+    "translate:locales": "node scripts/translate-locales.cjs all",
+    "translate:locales:merge": "node scripts/translate-locales.cjs --merge all",
+    "translate:ai": "node scripts/translate-locales.cjs --ai",
+    "translate:ai:merge": "node scripts/translate-locales.cjs --ai --merge all",
+    "translate:all:mymemory": "node scripts/translate-locales.cjs --mymemory all",
+    "translate:one": "node scripts/translate-locales.cjs"
+  },
+  "build": {
+    "appId": "com.kunqiong.ai.generation",
+    "productName": "万能生成器",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "public/logo.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "万能生成器",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "extends": null
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.2.6",
+    "@types/crypto-js": "^4.2.2",
+    "antd": "^5.12.2",
+    "axios": "^1.13.2",
+    "clsx": "^2.0.0",
+    "crypto-js": "^4.2.0",
+    "i18next": "^25.8.13",
+    "jsbarcode": "^3.11.5",
+    "node-forge": "^1.3.1",
+    "pngjs": "^7.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^16.5.4",
+    "react-router-dom": "^6.21.1",
+    "sharp-cli": "^5.2.0",
+    "tailwind-merge": "^2.1.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/jsbarcode": "^3.11.4",
+    "@types/node": "^20.10.4",
+    "@types/node-forge": "^1.3.10",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@types/uuid": "^9.0.8",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "opencc-js": "^1.0.5",
+    "playwright": "^1.58.2",
+    "png-to-ico": "^3.0.1",
+    "sass": "^1.69.5",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.8",
+    "wait-on": "^9.0.3"
+  }
+}

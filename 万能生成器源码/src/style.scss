@@ -1,0 +1,266 @@
+:root {
+  /* 品牌色与渐变 */
+  --primary-color: #409eff;
+  --primary-light: #ecf5ff;
+  --primary-gradient: linear-gradient(135deg, #409eff 0%, #3a8ee6 100%);
+  --bg-gradient: linear-gradient(180deg, #f5f7fa 0%, #e4e7ed 100%);
+  --bg-card: #ffffff;
+  --border-color: #dcdfe6;
+  --warning-bg: #fffcf5;
+  --warning-border: #faecd8;
+  --warning-text: #e6a23c;
+  
+  /* 圆角规范 */
+  --radius-btn: 8px;
+  --radius-card: 16px;
+  --radius-input: 10px;
+  
+  /* 阴影规范 */
+  --shadow-light: 0 4px 12px 0 rgba(0, 0, 0, 0.03);
+  --shadow-medium: 0 8px 24px 0 rgba(0, 0, 0, 0.06);
+  --shadow-heavy: 0 12px 32px 0 rgba(0, 0, 0, 0.1);
+  
+  /* 间距系统 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  
+  /* 文本颜色 */
+  --text-main: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --text-placeholder: #c0c4cc;
+
+  /* 动画 */
+  --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  .ant-input-number-status-error {
+    border-color: #ff4d4f !important;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+  }
+
+  .strict-number-input.ant-input-number-focused {
+    border-color: var(--el-color-primary);
+  }
+}
+
+// 动画相关
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.result-section.has-results {
+  animation: slideInRight 0.4s ease-out;
+}
+
+[data-theme='dark'] {
+  --bg-gradient: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+  --bg-card: #242424;
+  --text-main: #e5eaf3;
+  --text-regular: #cfd3dc;
+  --text-secondary: #a3a6ad;
+  --border-color: #4c4d4f;
+  --warning-bg: #2b2620;
+  --warning-border: #4d3d2c;
+  --shadow-light: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  min-width: 1024px;
+  min-height: 768px;
+  overflow: hidden; /* 防止出现双滚动条 */
+}
+
+body {
+  margin: 0;
+  background: var(--bg-gradient);
+  font-family: 'Inter', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-main);
+  overflow: hidden; /* 保持 body 溢出隐藏，由内部容器控制滚动 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 窗口拖拽区域 */
+.header-drag-region {
+  -webkit-app-region: drag;
+}
+
+/* 排除按钮和交互元素，使其可点击 */
+.header-drag-region button,
+.header-drag-region a,
+.header-drag-region .ant-btn,
+.header-drag-region .login-button-container,
+.header-drag-region .ad-banner,
+.header-drag-region .no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* 工具卡片通用样式 */
+.tool-card-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Element Plus 全局重写 */
+.el-button {
+  border-radius: var(--radius-btn) !important;
+  font-weight: 500;
+  transition: var(--transition-base) !important;
+  
+  &:not(.is-text):not(.is-link):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(64, 158, 255, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.el-card {
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--border-color) !important;
+  background-color: var(--bg-card) !important;
+  transition: var(--transition-base) !important;
+  
+  &.is-always-shadow {
+    box-shadow: var(--shadow-medium) !important;
+  }
+  
+  &.is-hover-shadow:hover {
+    box-shadow: var(--shadow-heavy) !important;
+    transform: translateY(-4px);
+  }
+}
+
+.el-input__inner, .el-textarea__inner, .el-select .el-input__inner, .el-input-number__increase, .el-input-number__decrease {
+  border-radius: var(--radius-input) !important;
+}
+
+.el-form-item__label {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* 提示信息面板 */
+.info-panel {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-card);
+  
+  h4 {
+    margin: 0 0 var(--space-sm) 0;
+    color: var(--warning-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+  }
+  
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    li {
+      color: #8a6d3b;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+  }
+}
+
+/* 页面切换动画 */
+/* 按钮组乱码修复 */
+.ant-radio-button-wrapper {
+  span {
+    white-space: nowrap;
+  }
+  
+  .ant-space {
+    width: 100%;
+    justify-content: center;
+    
+    .ant-space-item {
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fade-enter-from {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.fade-leave-to {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+/* 自定义侧边栏样式 */
+.custom-sidebar-menu {
+  .ant-menu-item, .ant-menu-submenu-title {
+    margin: 4px 0 !important;
+    border-radius: 8px !important;
+    height: 44px !important;
+    line-height: 44px !important;
+    
+    &.ant-menu-item-selected {
+      background-color: #e6f4ff !important;
+      color: #1677ff !important;
+      font-weight: 500;
+    }
+
+    &:hover {
+      background-color: #f5f5f5 !important;
+    }
+  }
+
+  .ant-menu-submenu-selected {
+    .ant-menu-submenu-title {
+      color: #1677ff !important;
+    }
+  }
+
+  .ant-menu-item-icon {
+    font-size: 16px !important;
+  }
+}
+
+.layout-container {
+  height: 100%;
+  .ant-layout-sider {
+    z-index: 100;
+  }
+}

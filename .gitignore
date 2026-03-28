@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+dist/
+release/
+release_final/
+release_signed_installer/
+release_unpacked/
+release_unpacked_signing/
+
+# 日志与环境（勿提交密钥）
+*.log
+.env
+.env.*
+!.env.example
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 缓存
+*.tsbuildinfo
+.cache/

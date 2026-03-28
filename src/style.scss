@@ -1,0 +1,239 @@
+:root {
+  /* 品牌色与渐变 */
+  --primary-color: #1677ff;
+  --bg-color: #f5f7fa;
+  --bg-container: #ffffff;
+  --text-color: #000000;
+  --text-color-secondary: rgba(0, 0, 0, 0.45);
+  --border-color: #f0f0f0;
+  
+  /* 阴影规范 */
+  --shadow-light: 0 4px 12px 0 rgba(0, 0, 0, 0.03);
+  --shadow-medium: 0 8px 24px 0 rgba(0, 0, 0, 0.06);
+  
+  /* 圆角规范 */
+  --radius-btn: 8px;
+  --radius-card: 16px;
+  --radius-input: 10px;
+
+  /* 动画 */
+  --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* 滚动条深色适配 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode {
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  --bg-color: #141414;
+  --bg-container: #1f1f1f;
+  --text-color: rgba(255, 255, 255, 0.85);
+  --text-color-secondary: rgba(255, 255, 255, 0.45);
+  --border-color: #303030;
+  --shadow-light: 0 4px 12px 0 rgba(0, 0, 0, 0.4);
+  --shadow-medium: 0 8px 24px 0 rgba(0, 0, 0, 0.6);
+  
+  /* 覆盖 Ant Design 默认背景 */
+  .ant-layout {
+    background: var(--bg-color);
+  }
+  
+  .ant-layout-header {
+    background: var(--bg-container) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    
+    h2 {
+      color: var(--text-color) !important;
+    }
+  }
+  
+  .ant-layout-sider {
+    background: var(--bg-container) !important;
+    border-right: 1px solid var(--border-color) !important;
+    
+    .logo {
+      color: var(--text-color) !important;
+    }
+  }
+  
+  .ant-menu {
+    background: var(--bg-container) !important;
+    color: var(--text-color);
+  }
+
+  .ant-menu-item-selected {
+    background-color: var(--primary-color) + '1a' !important; /* 10% opacity */
+  }
+  
+  .ant-card {
+    background: var(--bg-container) !important;
+    border-color: var(--border-color) !important;
+    
+    .ant-card-head {
+      border-bottom: 1px solid var(--border-color) !important;
+      color: var(--text-color);
+    }
+    
+    .ant-card-body {
+      color: var(--text-color);
+    }
+  }
+
+  .ant-modal-content, .ant-modal-header {
+    background-color: var(--bg-container) !important;
+    color: var(--text-color);
+  }
+  
+  .ant-modal-title {
+    color: var(--text-color) !important;
+  }
+  
+  .ant-drawer-content {
+    background-color: var(--bg-container);
+  }
+  
+  /* 适配工具页面的特殊背景 */
+  .results-list, .history-container .ant-paragraph, .ant-typography-copy {
+    background: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+  }
+  
+  .tool-content {
+    background-color: transparent !important;
+  }
+
+  /* 首页介绍卡片 */
+  .intro-card {
+    background: var(--bg-container) !important;
+    border-color: var(--border-color) !important;
+    
+    .ant-typography {
+      color: var(--text-color) !important;
+    }
+    
+    .ant-typography-secondary {
+      color: var(--text-color-secondary) !important;
+    }
+  }
+
+  .ant-tag-default {
+    background: var(--border-color) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+  }
+
+  /* 修复输入框在深色模式下的背景色 */
+  .ant-input, .ant-input-number, .ant-select-selector {
+    background-color: var(--bg-container) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color) !important;
+  }
+
+  .ant-input-affix-wrapper {
+    background-color: var(--bg-container) !important;
+    border-color: var(--border-color) !important;
+    
+    input {
+      background-color: transparent !important;
+      color: var(--text-color) !important;
+    }
+    
+    .anticon {
+      color: var(--text-color-secondary) !important;
+    }
+  }
+
+  .ant-select-arrow {
+    color: var(--text-color-secondary) !important;
+  }
+}
+
+/* 通用样式保持不变 */
+html, body, #root {
+  height: 100%;
+  min-width: 1024px;
+  min-height: 768px;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ant-layout-header.header {
+  overflow: visible;
+  .ant-btn-text {
+    white-space: nowrap;
+  }
+}
+
+.header-drag-region {
+  -webkit-app-region: drag;
+}
+
+.header-drag-region button,
+.header-drag-region a,
+.header-drag-region .ant-btn,
+.header-drag-region .login-button-container,
+.header-drag-region .ad-banner,
+.header-drag-region .no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.tool-card-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.custom-sidebar-menu {
+  .ant-menu-item, .ant-menu-submenu-title {
+    margin: 4px 0 !important;
+    border-radius: 8px !important;
+    height: 44px !important;
+    line-height: 44px !important;
+  }
+}
+
+.layout-container {
+  height: 100%;
+  .ant-layout-sider {
+    z-index: 100;
+  }
+}

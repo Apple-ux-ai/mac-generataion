@@ -1,0 +1,24 @@
+{
+  "appId": "com.kunqiong.ai.generation",
+  "productName": "万能生成器",
+  "directories": {
+    "output": "release_unpacked"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "icon": "public/logo.ico",
+    "target": [
+      {
+        "target": "dir",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "extends": null
+}
